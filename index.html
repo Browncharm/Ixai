@@ -286,7 +286,7 @@ button:disabled {
                 <p>🎟️ <b>Ticket:</b> 001</p>
                 <p>📅 <b>Date:</b> December 12, 2026</p>
                 <p>👩‍❤️‍👨 <b>Guests:</b> You + Me</p>
-                <p>🍿 <b>Mission:</b> Watch, cuddle, and enjoy!</p>
+                <p>🍿 <b>Mission:</b> Let's Watch, and enjoy!</p>
             </div>
         </div>
 
@@ -320,7 +320,7 @@ button:disabled {
             <p><b>Happy 51st Monthsary, my love! 💋</b></p>
         </div>
 
-        <button onclick="restart()">Replay Our Date 💕</button>
+        <button onclick="Confirmation2()">Confirm 💕</button>
 
         <div class="footer">
             Made with all my love, just for you. ❤️
@@ -410,20 +410,55 @@ function showConfirmation() {
     window.scrollTo({top: 0, behavior: "smooth"});
 }
 
-function restart() {
-    category = "";
-    restaurant = "";
 
-    document.getElementById("page4").classList.add("hidden");
-    document.getElementById("page1").classList.remove("hidden");
+function showConfirmation2() {
+    if (!restaurant) return;
 
-    document.querySelectorAll("#page2 .option")
-        .forEach(option => option.classList.remove("selected"));
+    document.getElementById("page3").classList.add("hidden");
+    document.getElementById("page4").classList.remove("hidden");
 
-    document.getElementById("categoryNext").disabled = true;
+    document.getElementById("chosenRestaurant").textContent = restaurant;
+
+    // Prepare email confirmation
+    const recipient = "Magnoalthea15@gmail.com";
+
+    const subject = "Our 51st Monthsary Date Confirmation ❤️";
+
+    const body =
+`HAPPY 51ST MONTHSARY, LOVE! ❤️
+
+Our date has been confirmed!
+
+RESTAURANT DATE 🍽️
+Selected Restaurant: ${restaurant}
+Date: December 12, 2026
+Guests: Us Two
+
+MOVIE DATE 🎬
+Ticket: 001
+Date: December 12, 2026
+Guests: You + Me
+
+ARCADE DATE 🎮
+Ticket: 002
+Date: December 12, 2026
+Guests: You + Me
+
+I can't wait to spend this special day with you!
+
+I LOVE YOU! ❤️
+Happy 51st Monthsary!`;
+
+    const emailLink =
+        "mailto:" + recipient +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    window.location.href = emailLink;
 
     window.scrollTo({top: 0, behavior: "smooth"});
 }
+
 </script>
 
 </body>
