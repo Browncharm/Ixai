@@ -399,18 +399,6 @@ function showRestaurants() {
     });
 }
 
-function showConfirmation() {
-    if (!restaurant) return;
-
-    document.getElementById("page3").classList.add("hidden");
-    document.getElementById("page4").classList.remove("hidden");
-
-    document.getElementById("chosenRestaurant").textContent = restaurant;
-
-    window.scrollTo({top: 0, behavior: "smooth"});
-}
-
-
 function showConfirmation2() {
     if (!restaurant) return;
 
